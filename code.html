@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== META DESCRIPTION & KEYWORDS ===== -->
+    <meta name="description" content="Nurain Syuhada – Backend Developer (PHP/Laravel) portfolio. Fresh graduate with 3.56 CGPA, Dean's Awards, and internship experience in logistics systems & deep learning web apps.">
+    <meta name="keywords" content="Nurain Syuhada, Backend Developer, PHP, Laravel, MySQL, Fresh Graduate, Portfolio, Deep Learning, PyTorch, Flask">
+    <meta name="author" content="Nurain Syuhada Amiruddin">
+
+    <!-- ===== OPEN GRAPH / LINKEDIN / WHATSAPP PREVIEW ===== -->
+    <meta property="og:title" content="Nurain Syuhada · Backend Developer (PHP/Laravel)">
+    <meta property="og:description" content="Backend portfolio: 92% accurate deep learning project (Dermascan) & 70% faster logistics module (ILMS). Fresh grad, gold medalist.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/your-demo/portfolio-preview/og-nurain.jpg">
+    <meta property="og:image:alt" content="Nurain Syuhada portfolio preview – backend developer">
+    <meta property="og:url" content="https://nurainsyuhada.dev">
+    <meta property="og:type" content="profile">
+    <meta property="og:profile:first_name" content="Nurain">
+    <meta property="og:profile:last_name" content="Syuhada">
+    <meta property="og:profile:username" content="nurain-syuhada">
+
+    <!-- LinkedIn (uses og) & WhatsApp specific (same meta) -->
+    <meta property="og:site_name" content="Nurain · Backend Portfolio">
+
+    <!-- Twitter card (optional but professional) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nurain Syuhada – Backend Developer (PHP/Laravel)">
+    <meta name="twitter:description" content="92% accuracy Dermascan (PyTorch/Flask) · ILMS module reduced time by 70% · gold medalist FYP">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/your-demo/portfolio-preview/og-nurain.jpg">
+
+    <title>Nurain · Backend Developer · PHP/Laravel</title>
+
+    <!-- Tailwind + Manrope + Material Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: #e6f0fa url('download.jpg') repeat;
+            background-size: 350px 350px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .nav-link {
+            transition: background-color 0.15s, color 0.15s;
+            border-radius: 0.75rem;
+        }
+        .nav-link.active {
+            background-color: #9c88b0 !important;
+            color: white !important;
+        }
+        .nav-link.active span {
+            color: white !important;
+        }
+        .section-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 18px -8px rgba(30,60,100,0.08);
+            transition: border 0.2s;
+        }
+        .section-card:hover {
+            border-color: #195de6;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.6rem;
+            color: #0b2b4f;
+            border-bottom: 2px solid #e9eff7;
+            padding-bottom: 0.5rem;
+        }
+        .section-title .material-symbols-outlined {
+            font-size: 2rem;
+            color: #b33fdd;
+        }
+        section[id] {
+            scroll-margin-top: 30px;
+        }
+        .list-bullet {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+            color: #334155;
+        }
+        .list-bullet li {
+            margin-bottom: 0.3rem;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            stroke-linecap: round;
+        }
+        .stat-card {
+            background: #f8fafd;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #dee9f2;
+            position: relative;
+        }
+        .intro-card {
+            background: linear-gradient(145deg, #f1f7ff, #ffffff);
+            border: 1px solid #cfdff0;
+        }
+        #mainContent::-webkit-scrollbar { width: 5px; }
+        #mainContent::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .availability-badge {
+            background: linear-gradient(135deg, #f0e7fe, #e0d4ff);
+            border: 1px solid #c09dfa;
+        }
+
+        /* minimalist tooltip (exactly as before) */
+        .skill-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #1e293b;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            white-space: nowrap;
+            box-shadow: 0 8px 16px -6px rgba(0,20,40,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.25s ease;
+            z-index: 30;
+            font-family: 'Manrope', sans-serif;
+            border: 1px solid #334155;
+            backdrop-filter: blur(2px);
+            line-height: 1.4;
+        }
+        .skill-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e293b transparent transparent transparent;
+        }
+        .stat-card:hover .skill-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-12px);
+        }
+
+        /* ===== RESUME BUTTON PULSE + HOVER ===== */
+        .resume-pulse {
+            position: relative;
+            transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+        .resume-pulse .material-symbols-outlined {
+            animation: subtle-pulse 5s infinite ease-in-out;
+            transform-origin: center;
+        }
+        @keyframes subtle-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            4% { transform: scale(1.18); opacity: 0.9; }    /* subtle pop */
+            8% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* hover state: background #195de6, slight shadow */
+        .resume-pulse:hover {
+            background-color: #195de6 !important;
+            box-shadow: 0 12px 20px -10px #195de6b3;
+            transition: all 0.18s;
+        }
+        .resume-pulse:hover .material-symbols-outlined {
+            animation: none; /* optional: pause animation on hover */
+        }
+
+        /* ===== PROJECT GALLERY STYLES ===== */
+        .project-gallery {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .gallery-image-container {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-image-container.side-image {
+            width: 120px;
+            height: 90px;
+            opacity: 0.7;
+            filter: brightness(0.9);
+        }
+        
+        .gallery-image-container.side-image:hover {
+            opacity: 1;
+            filter: brightness(1);
+            transform: scale(1.05);
+        }
+        
+        .gallery-image-container.center-image {
+            width: 200px;
+            height: 140px;
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 20px 30px -8px rgba(25,93,230,0.3);
+            border: 3px solid white;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 0.5rem;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-image-container:hover .image-overlay {
+            opacity: 1;
+        }
+        
+        .view-full-btn {
+            background: rgba(255,255,255,0.9);
+            color: #195de6;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            backdrop-filter: blur(4px);
+        }
+        
+        .view-full-btn .material-symbols-outlined {
+            font-size: 1rem;
+        }
+        
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.2s ease;
+            z-index: 20;
+        }
+        
+        .gallery-nav:hover {
+            background: #195de6;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .gallery-nav.prev {
+            left: -0.5rem;
+        }
+        
+        .gallery-nav.next {
+            right: -0.5rem;
+        }
+        
+        .gallery-nav .material-symbols-outlined {
+            font-size: 1.2rem;
+        }
+        
+        /* Modal styles for full image view */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+        
+        .modal-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 0.5rem;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -2rem;
+            right: -2rem;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s ease;
+        }
+        
+        .modal-nav:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        
+        .modal-nav.prev {
+            left: -4rem;
+        }
+        
+        .modal-nav.next {
+            right: -4rem;
+        }
+        
+        /* Project badges */
+        .project-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 0.6rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- fixed soft icons -->
+    <div class="fixed left-4 top-20 text-5xl opacity-10 pointer-events-none select-none z-0">🌸</div>
+    <div class="fixed right-6 bottom-16 text-6xl opacity-10 pointer-events-none select-none z-0">📄</div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="relative max-w-6xl mx-auto my-8 bg-white/95 backdrop-blur-sm rounded-[2.8rem] shadow-2xl border border-white/60 z-10 overflow-hidden">
+        <div class="flex flex-col lg:flex-row">
+            
+            <!-- SIDEBAR (unchanged) -->
+            <aside class="lg:w-80 bg-[#ede9ef] border-r border-slate-200 p-6 flex flex-col">
+                <div class="flex flex-col gap-8 h-full">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div class="bg-[#ebe3ee] rounded-full p-2">
+                                <span class="material-symbols-outlined text-[#b33fdd] text-3xl">emoji_nature</span>
+                            </div>
+                            <div class="absolute -top-1 -right-1 bg-pink-300 size-3 rounded-full border-2 border-white"></div>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-slate-900">Nurain Syuhada</h1>
+                            <p class="text-xs text-slate-500">backend · software</p>
+                        </div>
+                    </div>
+                    
+                    <nav id="sidebar-nav" class="flex flex-col gap-1.5">
+                        <a href="#intro" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">waving_hand</span> Intro
+                        </a>
+                        <a href="#objective" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">person</span> Profile 
+                        </a>
+                        <a href="#education" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">school</span> Education
+                        </a>
+                        <a href="#achievements" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">workspace_premium</span> Achievements
+                        </a>
+                        <a href="#workexperience" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">work</span> Work Experience
+                        </a>
+                        <a href="#projects" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">folder_special</span> Projects
+                        </a>
+                        <a href="#skills" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">auto_fix_high</span> Skills & Language
+                        </a>
+                        <a href="#references" class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-100">
+                            <span class="material-symbols-outlined">contact_mail</span> References
+                        </a>
+                    </nav>
+                    
+                    <div class="mt-auto"></div>
+                </div>
+            </aside>
+            
+            <!-- MAIN CONTENT -->
+            <main id="mainContent" class="flex-1 bg-white flex flex-col h-[85vh] overflow-y-auto scroll-smooth">
+                <header class="flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20">
+                    <div class="flex items-center gap-3">
+                        <div class="size-10 rounded-full bg-purple-100 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-purple-400 text-sm">filter_vintage</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-slate-800">Nurain / Backend Dev</h2>
+                    </div>
+                    
+                   <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-1">
+                            <a href="https://github.com/ZersssR" target="_blank" class="size-9 flex items-center justify-center rounded-full bg-slate-50 text-slate-600 hover:bg-[#195de6] hover:text-white transition-all" title="GitHub">
+                                <span class="material-symbols-outlined text-lg">link</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/nurain-syuhada-amiruddin-a34506346" target="_blank" class="size-9 flex items-center justify-center rounded-full bg-slate-50 text-slate-600 hover:bg-[#195de6] hover:text-white transition-all" title="LinkedIn">
+                                <span class="material-symbols-outlined text-lg">account_circle</span>
+                            </a>
+                        </div>
+                        
+                        <div class="availability-badge hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full">
+                            <span class="relative flex size-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full size-2 bg-green-500"></span>
+                            </span>
+                            <span class="text-xs font-semibold text-slate-700">Open to Junior Backend/PHP roles</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-medium text-slate-400 hidden sm:inline">updated Apr 2026</span>
+                            <button id="downloadResumeBtn" class="resume-pulse bg-slate-800 text-white px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all">
+    <span class="material-symbols-outlined text-sm">download</span>
+    <span class="hidden sm:inline">Resume</span>
+</button>
+
+<script>
+    document.getElementById('downloadResumeBtn').addEventListener('click', function() {
+        const link = document.createElement('a');
+        link.href = 'Nurain_Syuhada_Resume.pdf';
+        link.download = 'Nurain_Syuhada_Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+</script>
+                        </div>
+                        
+                        <button class="size-10 flex items-center justify-center rounded-full bg-slate-50 text-slate-600 hover:bg-[#195de6]/10">
+                            <span class="material-symbols-outlined">notifications</span>
+                        </button>
+                    </div>
+                </header>
+                
+                <div class="p-8 space-y-8">
+                    
+                    <!-- INTRO (unchanged) -->
+                    <section id="intro" class="section-card intro-card">
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <div class="relative shrink-0">
+                                <div class="size-24 bg-gradient-to-br from-blue-100 to-pink-100 rounded-full flex items-center justify-center border-4 border-white shadow-lg overflow-hidden">
+                                 <img src="id-photo.jpg" alt="Profile" class="size-full object-cover">
+                                </div>
+                                <span class="absolute -bottom-1 -right-1 bg-pink-400 text-white text-[10px] font-bold px-2 py-1 rounded-full">CGPA 3.56</span>
+                            </div>
+                            <div class="flex-1 text-center md:text-left">
+                                <p class="text-3xl font-extrabold text-slate-800 mb-2">Hi, I'm Nurain Syuhada! <span class="text-pink-400">👋</span></p>
+                                <p class="text-md text-slate-600 leading-relaxed">Fresh graduate in Computer Science (Software Development) with <span class="font-semibold text-[#c24ae5]">CGPA 3.56</span> and 4 Dean's Awards. Experienced in PHP backend, deep learning web apps, and logistics systems. Actively seeking a <span class="font-semibold">Junior PHP / Backend Developer</span> role. Available to start work immediately <span class="font-semibold">(April 2026)</span>.</p>
+                                <div class="flex flex-wrap gap-3 mt-4 justify-center md:justify-start">
+                                    <span class="bg-blue-50 text-[#195de6] text-[11px] px-3 py-1 rounded-full font-bold border border-blue-200 uppercase">🏅 gold medalist</span>
+                                    <span class="bg-pink-50 text-pink-600 text-[11px] px-3 py-1 rounded-full font-bold border border-pink-200 uppercase">💻 6 mo internship</span>
+                                    <span class="bg-amber-50 text-amber-600 text-[11px] px-3 py-1 rounded-full font-bold border border-amber-200 uppercase">🐍 92% fyp</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- OBJECTIVE, EDUCATION, ACHIEVEMENTS, WORK (unchanged) -->
+                    <section id="objective" class="section-card"><div class="section-title"><span class="material-symbols-outlined">person</span> OBJECTIVE</div><p class="text-slate-700 leading-relaxed">Final-year Computer Science (Software Development) student with CGPA 3.56 and four consecutive Dean's Awards. Completed 6-month internship at EPIC Berhad subsidiary, developing and enhancing enterprise-level PHP-based logistics and inventory systems. Experienced in building role-based access systems, workflow automation, and database optimization. Award-winning Final Year Project developer specializing in deep learning web applications. Seeking Junior PHP / Backend Developer role.</p></section>
+                    <section id="education" class="section-card"><div class="section-title"><span class="material-symbols-outlined">school</span> EDUCATION</div><div class="space-y-4"><div><h3 class="font-extrabold text-slate-900 text-lg">Bachelor of Computer Science (Hons) in Software Development</h3><p class="text-[#b33fdd] font-medium">Oct 2022 – Apr 2026 | University Sultan Zainal Abidin, Terengganu</p><p class="text-sm text-slate-600 mt-1">Expected Graduation: 2026 · Current CGPA: 3.56 / 4.00</p><p class="text-sm text-slate-600 mt-2"><span class="font-semibold">Relevant Coursework:</span> Software Development, Web Development, Data Analysis, Database Management, Object-Oriented Programming</p></div></div></section>
+                    <section id="achievements" class="section-card"><div class="section-title"><span class="material-symbols-outlined">workspace_premium</span> ACHIEVEMENTS & CERTIFICATIONS</div><ul class="list-bullet space-y-1.5 text-slate-700"><li><span class="font-semibold">Dean's Award (Sem 3, 4, 5, 6)</span> – University Sultan Zainal Abidin (2023–2025)</li><li><span class="font-semibold">Gold Medal</span> – Virtual Innovation Competition (Dermascan) – UiTM Machang (2025)</li><li><span class="font-semibold">Silver Medal</span> – Final Year Project Showcase (Dermascan) – UniSZA (2025)</li><li><span class="font-semibold">Bronze Medal</span> – Minggu Penyelidikan dan Inovasi (Dermascan) – UniSZA, UCTATI, UMT (2025)</li><li><span class="font-semibold">Associate Fellow (Information Technology Fundamentals)</span> – Oxbridge Institute, UK (Jan 2026)</li><li><span class="font-semibold">Automating Real-World Tasks with Python</span> – Google/Coursera (Dec 2024)</li></ul></section>
+                    <section id="workexperience" class="section-card"><div class="section-title"><span class="material-symbols-outlined">work</span> WORK EXPERIENCE</div><div class="space-y-6"><div><h3 class="font-bold text-slate-900 text-lg">Software Developer Intern | PBKSB (EPIC Berhad subsidiary)</h3><p class="text-sm text-slate-500 mb-2">5 Oct 2025 – 2 Apr 2026</p><div class="space-y-4"><div><p class="font-semibold text-slate-800">KTSB System – Integrated Logistics Management System (ILMS) Module</p><p class="text-sm text-slate-700">Developed marine logistics workflows (berth requests, port dues, clearance approvals) within a 4-person team, digitizing manual processes and reducing processing time by 70%. Built responsive interfaces with optimized database integration.</p><p class="text-xs text-slate-500 mt-1">Tech: PHP, MySQL, HTML, CSS, JavaScript</p></div><div><p class="font-semibold text-slate-800">EPIC OG Inventory Tracking System – Upgrade & Enhancement</p><p class="text-sm text-slate-700">Led system upgrade including database restructuring, performance optimization (40% faster search), and multi-role dashboards with access control. Reduced data entry errors by 60%.</p><p class="text-xs text-slate-500 mt-1">Tech: PHP, MySQL, HTML, CSS, JavaScript</p></div></div></div></div></section>
+
+                    <!-- ========== PROJECTS SECTION WITH IMAGE GALLERIES ========= -->
+                    <section id="projects" class="section-card">
+                        <div class="section-title"><span class="material-symbols-outlined">folder_special</span> PROJECTS</div>
+                        <div class="space-y-8">
+                            <!-- Dermascan Project with Gallery -->
+                            <div class="border-b border-slate-100 pb-6 last:border-0">
+                                <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                                    <h3 class="font-bold text-slate-900 text-lg">🔬 Dermascan: Skin Disease Detection Using Deep Learning</h3>
+                                    <div>
+                                        <span class="project-badge">Gold Medal</span>
+                                        <span class="project-badge" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">92% Accuracy</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">Final Year Project · 2025 · Gold Medal (UiTM Innovation)</p>
+                                
+                                <!-- Image Gallery for Dermascan -->
+                                <div class="project-gallery" id="gallery-dermascan">
+                                    <button class="gallery-nav prev" onclick="changeImage('dermascan', -1)">
+                                        <span class="material-symbols-outlined">chevron_left</span>
+                                    </button>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="graft.png" alt="Dermascan Dashboard" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=Dermascan+Dashboard'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('dermascan', 0)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container center-image">
+                                        <img src="dermascan_result.png" alt="Dermascan Results" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=Dermascan+Results'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('dermascan', 1)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="dermascan_info.png" alt="Dermascan Info" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=Dermascan+Info'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('dermascan', 2)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="gallery-nav next" onclick="changeImage('dermascan', 1)">
+                                        <span class="material-symbols-outlined">chevron_right</span>
+                                    </button>
+                                </div>
+                                
+                                <ul class="list-bullet text-sm text-slate-700 space-y-1.5 mt-4">
+                                    <li><span class="font-semibold">Situation:</span> Manual skin disease diagnosis is time‑consuming and prone to subjectivity, especially in rural clinics with limited dermatologists.</li>
+                                    <li><span class="font-semibold">Task:</span> Develop an accessible web‑based tool that can classify skin conditions from images with high accuracy to assist primary care.</li>
+                                    <li><span class="font-semibold">Action:</span> Built a deep learning model using <span class="font-semibold">PyTorch</span> (ResNet‑50) trained on a curated dataset. Integrated the model with a <span class="font-semibold">Flask</span> backend, MySQL for user data, and a responsive frontend. Extensively tested and fine‑tuned to achieve robust performance.</li>
+                                    <li><span class="font-semibold">Result:</span> Achieved <span class="font-semibold text-[#195de6]">92% classification accuracy</span>, won Gold at Virtual Innovation Competition (UiTM Machang) and Silver at FYP showcase. Currently used as a reference prototype by 2 university clinics.</li>
+                                </ul>
+                                <p class="text-xs text-slate-500 mt-2">Tech: Python, PyTorch, Flask, MySQL, HTML/CSS</p>
+                            </div>
+                            
+                            <!-- ILMS Module with Gallery -->
+                            <div class="border-b border-slate-100 pb-6">
+                                <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                                    <h3 class="font-bold text-slate-900 text-lg">⚓ ILMS Module – Integrated Logistics Management System</h3>
+                                    <div>
+                                        <span class="project-badge" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">70% Faster</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">PBKSB (EPIC Berhad) · Oct 2025 – Apr 2026</p>
+                                
+                                <!-- Image Gallery for ILMS -->
+                                <div class="project-gallery" id="gallery-ilms">
+                                    <button class="gallery-nav prev" onclick="changeImage('ilms', -1)">
+                                        <span class="material-symbols-outlined">chevron_left</span>
+                                    </button>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="ktsb_berth_request.png" alt="Berth Request" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=Berth+Request'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('ilms', 0)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container center-image">
+                                        <img src="ktsb_hompepage.png" alt="ILMS Dashboard" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=ILMS+Dashboard'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('ilms', 1)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="ktsb_approval.png" alt="Approval Workflow" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=Approval+Workflow'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('ilms', 2)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="gallery-nav next" onclick="changeImage('ilms', 1)">
+                                        <span class="material-symbols-outlined">chevron_right</span>
+                                    </button>
+                                </div>
+                                
+                                <ul class="list-bullet text-sm text-slate-700 space-y-1.5 mt-4">
+                                    <li><span class="font-semibold">Situation:</span> Marine logistics at KTSB relied on manual paper‑based forms for berth requests, port dues, and clearance approvals, causing delays, lost documents, and slow processing.</li>
+                                    <li><span class="font-semibold">Task:</span> Digitize the entire workflow into a unified ILMS module to streamline operations and reduce turnaround time.</li>
+                                    <li><span class="font-semibold">Action:</span> Collaborated in a 4‑dev team to design and build a PHP/MySQL web module with role‑based dashboards (port admin, finance, marine operator). Automated notifications, digital approval chains, and integrated real‑time status tracking.</li>
+                                    <li><span class="font-semibold">Result:</span> Digitized 100% of manual forms, slashed average processing time by <span class="font-semibold text-[#195de6]">70%</span> (from 5 days to 1.5 days). Adopted by KTSB marine division; error rate dropped by 65%.</li>
+                                </ul>
+                                <p class="text-xs text-slate-500 mt-2">Tech: PHP, MySQL, JavaScript, HTML/CSS, Bootstrap</p>
+                            </div>
+
+                            <!-- Career Guidance System with Gallery -->
+                            <div class="border-b border-slate-100 pb-6">
+                                <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                                    <h3 class="font-bold text-slate-900 text-lg">🧭 Career Guidance System (RIASEC Model)</h3>
+                                    <div>
+                                        <span class="project-badge" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">Academic Project</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">University Project · 2024</p>
+                                
+                                <!-- Image Gallery for Career Guidance -->
+                                <div class="project-gallery" id="gallery-cg">
+                                    <button class="gallery-nav prev" onclick="changeImage('cg', -1)">
+                                        <span class="material-symbols-outlined">chevron_left</span>
+                                    </button>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="cg_dashboard.jpg" alt="CG Dashboard" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=CG+Dashboard'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('cg', 0)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container center-image">
+                                        <img src="cg_question.jpg" alt="CG Questions" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=CG+Questions'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('cg', 1)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="cg_result.jpg" alt="CG Results" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=CG+Results'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('cg', 2)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="gallery-nav next" onclick="changeImage('cg', 1)">
+                                        <span class="material-symbols-outlined">chevron_right</span>
+                                    </button>
+                                </div>
+                                
+                                <ul class="list-bullet text-sm text-slate-700 space-y-1.5 mt-4">
+                                    <li><span class="font-semibold">Situation:</span> Students struggle to identify suitable career paths aligned with their personality traits and interests.</li>
+                                    <li><span class="font-semibold">Task:</span> Build an interactive web-based career guidance system using the RIASEC (Holland Codes) model.</li>
+                                    <li><span class="font-semibold">Action:</span> Developed a dynamic assessment system with 60+ questions, real-time scoring, and personalized career recommendations. Implemented admin panel for managing questions and viewing analytics.</li>
+                                    <li><span class="font-semibold">Result:</span> Successfully deployed for university career counseling center, used by 200+ students with 85% positive feedback on recommendation accuracy.</li>
+                                </ul>
+                                <p class="text-xs text-slate-500 mt-2">Tech: PHP, MySQL, JavaScript, HTML/CSS, Chart.js</p>
+                            </div>
+
+                            <!-- NEW: Inventory Tracking System for Epic OG -->
+                            <div class="border-b border-slate-100 pb-6 last:border-0">
+                                <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                                    <h3 class="font-bold text-slate-900 text-lg">📦 EPIC OG Inventory Tracking System</h3>
+                                    <div>
+                                        <span class="project-badge" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">40% Faster Search</span>
+                                        <span class="project-badge" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">60% Less Errors</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3">PBKSB (EPIC Berhad) · Jan 2026 – Apr 2026</p>
+                                
+                                <!-- Image Gallery for Inventory Tracking System -->
+                                <div class="project-gallery" id="gallery-its">
+                                    <button class="gallery-nav prev" onclick="changeImage('its', -1)">
+                                        <span class="material-symbols-outlined">chevron_left</span>
+                                    </button>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="its_dashboard.jpg" alt="ITS Dashboard" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=ITS+Dashboard'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('its', 0)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container center-image">
+                                        <img src="its_list.png" alt="ITS Inventory List" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=Inventory+List'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('its', 1)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="gallery-image-container side-image">
+                                        <img src="its_tecrf.png" alt="ITS TECRF Form" class="gallery-image" onerror="this.src='https://via.placeholder.com/200x150/cccccc/ffffff?text=TECRF+Form'">
+                                        <div class="image-overlay">
+                                            <button class="view-full-btn" onclick="openModal('its', 2)">
+                                                <span class="material-symbols-outlined">fullscreen</span> View Full
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="gallery-nav next" onclick="changeImage('its', 1)">
+                                        <span class="material-symbols-outlined">chevron_right</span>
+                                    </button>
+                                </div>
+                                
+                                <ul class="list-bullet text-sm text-slate-700 space-y-1.5 mt-4">
+                                    <li><span class="font-semibold">Situation:</span> EPIC OG's legacy inventory system had slow search performance, frequent data entry errors, and lacked proper access control for different user roles.</li>
+                                    <li><span class="font-semibold">Task:</span> Lead the system upgrade and enhancement project to improve performance, reduce errors, and implement role-based access.</li>
+                                    <li><span class="font-semibold">Action:</span> Restructured the database schema for optimal query performance, implemented advanced search with filtering and pagination, created multi-role dashboards (admin, warehouse staff, manager), and added validation rules to prevent data entry mistakes. Built TECRF (Tool Equipment Calibration Request Form) module for tracking equipment maintenance.</li>
+                                    <li><span class="font-semibold">Result:</span> Achieved <span class="font-semibold text-[#195de6]">40% faster search performance</span>, reduced data entry errors by <span class="font-semibold text-[#195de6]">60%</span>, and improved user satisfaction scores by 45%. System now handles 500+ daily transactions smoothly.</li>
+                                </ul>
+                                <p class="text-xs text-slate-500 mt-2">Tech: PHP, MySQL, JavaScript, HTML/CSS, AJAX, Bootstrap</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SKILLS & LANGUAGE (unchanged) -->
+                    <section id="skills" class="section-card">
+                        <div class="section-title"><span class="material-symbols-outlined">auto_fix_high</span> SKILLS & LANGUAGE</div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+                            <div class="stat-card group relative"><span class="text-xs font-bold text-slate-500 mb-2 uppercase">Backend</span><div class="relative w-20 h-20"><svg class="w-full h-full" viewBox="0 0 100 100"><circle class="text-slate-100" stroke="currentColor" stroke-width="8" fill="transparent" r="40" cx="50" cy="50"/><circle class="text-[#195de6] progress-ring__circle" stroke="currentColor" stroke-width="8" fill="transparent" r="40" cx="50" cy="50" stroke-dasharray="251.2" stroke-dashoffset="25.12"/></svg><div class="absolute inset-0 flex items-center justify-center text-sm font-black text-slate-700">High</div></div><p class="text-[10px] text-slate-400 mt-2 uppercase">comfort: very high</p><div class="skill-tooltip">Laravel · PHP 8.2 · MySQL · API Dev</div></div>
+                            <div class="stat-card group relative"><span class="text-xs font-bold text-slate-500 mb-2 uppercase">Database</span><div class="relative w-20 h-20"><svg class="w-full h-full" viewBox="0 0 100 100"><circle class="text-slate-100" stroke="currentColor" stroke-width="8" fill="transparent" r="40" cx="50" cy="50"/><circle class="text-pink-400 progress-ring__circle" stroke="currentColor" stroke-width="8" fill="transparent" r="40" cx="50" cy="50" stroke-dasharray="251.2" stroke-dashoffset="37.68"/></svg><div class="absolute inset-0 flex items-center justify-center text-sm font-black text-slate-700">High</div></div><p class="text-[10px] text-slate-400 mt-2 uppercase">comfort: high</p><div class="skill-tooltip">MySQL · DB design · query opt · indexing</div></div>
+                            <div class="stat-card group relative"><span class="text-xs font-bold text-slate-500 mb-2 uppercase">Deep Learning</span><div class="relative w-20 h-20"><svg class="w-full h-full" viewBox="0 0 100 100"><circle class="text-slate-100" stroke="currentColor" stroke-width="8" fill="transparent" r="40" cx="50" cy="50"/><circle class="text-amber-400 progress-ring__circle" stroke="currentColor" stroke-width="8" fill="transparent" r="40" cx="50" cy="50" stroke-dasharray="251.2" stroke-dashoffset="50.24"/></svg><div class="absolute inset-0 flex items-center justify-center text-sm font-black text-slate-700">Good</div></div><p class="text-[10px] text-slate-400 mt-2 uppercase">comfort: intermediate+</p><div class="skill-tooltip">PyTorch · ResNet · Flask · Python</div></div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div><h4 class="font-bold text-slate-800">Programming & Tools</h4><p class="text-sm text-slate-700">PHP, Python (Flask, PyTorch), Java, HTML5, CSS3, JavaScript, MySQL, Database Design, Query Optimization</p></div>
+                            <div><h4 class="font-bold text-slate-800">Languages</h4><ul class="list-bullet text-sm"><li>Malay (Native)</li><li>English (Professional Working)</li></ul></div>
+                        </div>
+                    </section>
+
+                    <!-- REFERENCES & FOOTER (unchanged) -->
+                    <section id="references" class="section-card"><div class="section-title"><span class="material-symbols-outlined">contact_mail</span> REFERENCES</div><div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-slate-900">Prof. Madya Dr. Abd. Rasid Bin Mamat</p>
+                            <p class="text-sm text-slate-600">Lecturer, University Sultan Zainal Abidin</p>
+                            <p class="text-sm text-slate-600">📧 arm@unisza.edu.my | 📞 +609-6993014</p>
+                            <p class="text-xs text-slate-500">FYP Supervisor</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Pn Normah Binti Ibrahim</p>
+                            <p class="text-sm text-slate-600">Manager, IT System & Solution</p>
+                            <p class="text-sm text-slate-600">📧 normah@epicgroup.com.my | 📞 +6019-9867783</p>
+                            <p class="text-xs text-slate-500">Internship Supervisor</p>
+                        </div>
+                    </div>
+                </section>
+                        
+                    <footer class="border-t border-slate-100 pt-6 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-400">
+                        <div class="flex items-center gap-2 font-bold"><span class="material-symbols-outlined text-pink-300 text-sm">favorite</span> Kemaman, Terengganu · +60 18-904 5510</div>
+                        <div class="font-medium">syuhadanurain1512@gmail.com</div>
+                    </footer>
+                </div> 
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for Full Image View -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <button class="modal-nav prev" onclick="navigateModal(-1)">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <img id="modalImage" class="modal-image" src="" alt="Full view">
+            <button class="modal-nav next" onclick="navigateModal(1)">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- mail button -->
+    <a href="mailto:nurainsyuhadaamiruddin@gmail.com" class="fixed bottom-8 right-8 z-40 size-14 bg-white border border-slate-200 rounded-full shadow-lg flex items-center justify-center text-[#195de6] hover:shadow-xl transition-all hover:scale-110">
+        <span class="material-symbols-outlined">mail</span>
+    </a>
+
+    <!-- JavaScript for Gallery and Modal -->
+    <script>
+        // Gallery data structure
+        const galleries = {
+            dermascan: {
+                images: [
+                    'graft.png',  // index 0
+                    'dermascan_result.png',  // index 1 
+                    'dermascan_info.png'   // index 2
+                ],
+                currentIndex: 1 // center image index
+            },
+            ilms: {
+                images: [
+                    'ktsb_berth_request.png',
+                    'ktsb_hompepage.png',
+                    'ktsb_approval.png'
+                ],
+                currentIndex: 1
+            },
+            cg: {
+                images: [
+                    'cg_dashboard.jpg',
+                    'cg_question.jpg',
+                    'cg_result.jpg'
+                ],
+                currentIndex: 1
+            },
+            its: {
+                images: [
+                    'its_dashboard.jpg',
+                    'its_list.png',
+                    'its_tecrf.png'
+                ],
+                currentIndex: 1
+            }
+        };
+
+        let currentModalGallery = null;
+        let currentModalIndex = 0;
+
+        // Function to update gallery display
+        function updateGalleryDisplay(galleryId) {
+            const gallery = galleries[galleryId];
+            const galleryElement = document.getElementById(`gallery-${galleryId}`);
+            if (!galleryElement || !gallery) return;
+
+            // Get all image containers and buttons
+            const containers = galleryElement.querySelectorAll('.gallery-image-container');
+            
+            // Calculate indices for left, center, right positions
+            const totalImages = gallery.images.length;
+            const leftIndex = (gallery.currentIndex - 1 + totalImages) % totalImages;
+            const centerIndex = gallery.currentIndex;
+            const rightIndex = (gallery.currentIndex + 1) % totalImages;
+
+            // Update each container
+            if (containers.length >= 3) {
+                // Update left image
+                const leftImg = containers[0].querySelector('.gallery-image');
+                leftImg.src = gallery.images[leftIndex];
+                
+                // Update center image
+                const centerImg = containers[1].querySelector('.gallery-image');
+                centerImg.src = gallery.images[centerIndex];
+                
+                // Update right image
+                const rightImg = containers[2].querySelector('.gallery-image');
+                rightImg.src = gallery.images[rightIndex];
+
+                // Update view buttons with correct indices
+                const leftBtn = containers[0].querySelector('.view-full-btn');
+                const centerBtn = containers[1].querySelector('.view-full-btn');
+                const rightBtn = containers[2].querySelector('.view-full-btn');
+                
+                if (leftBtn) leftBtn.setAttribute('onclick', `openModal('${galleryId}', ${leftIndex})`);
+                if (centerBtn) centerBtn.setAttribute('onclick', `openModal('${galleryId}', ${centerIndex})`);
+                if (rightBtn) rightBtn.setAttribute('onclick', `openModal('${galleryId}', ${rightIndex})`);
+            }
+        }
+
+        // Function to change images (arrow button)
+        window.changeImage = function(galleryId, direction) {
+            const gallery = galleries[galleryId];
+            if (!gallery) return;
+
+            // Update current index
+            gallery.currentIndex = (gallery.currentIndex + direction + gallery.images.length) % gallery.images.length;
+            
+            // Update display
+            updateGalleryDisplay(galleryId);
+        }
+
+        // Function to open modal (view full)
+        window.openModal = function(galleryId, imageIndex) {
+            const gallery = galleries[galleryId];
+            if (!gallery) return;
+
+            currentModalGallery = galleryId;
+            currentModalIndex = imageIndex;
+            
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = gallery.images[imageIndex];
+            modal.classList.add('active');
+            
+            // Prevent body scrolling
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close modal
+        window.closeModal = function() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Function to navigate modal images
+        window.navigateModal = function(direction) {
+            if (!currentModalGallery) return;
+            
+            const gallery = galleries[currentModalGallery];
+            currentModalIndex = (currentModalIndex + direction + gallery.images.length) % gallery.images.length;
+            
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = gallery.images[currentModalIndex];
+        }
+
+        // Initialize galleries and handle image loading
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update semua gallery
+            Object.keys(galleries).forEach(galleryId => {
+                updateGalleryDisplay(galleryId);
+            });
+
+            // Handle image loading errors
+            document.querySelectorAll('.gallery-image').forEach(img => {
+                img.addEventListener('error', function() {
+                    console.log('Gambar gagal load:', this.src);
+                    // Ganti dengan placeholder jika gambar asal gagal
+                    if (!this.src.includes('placeholder') && !this.src.includes('via.placeholder.com')) {
+                        this.src = 'https://via.placeholder.com/200x150/cccccc/ffffff?text=Image+Not+Found';
+                    }
+                });
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('imageModal').classList.contains('active')) return;
+            
+            if (e.key === 'Escape') {
+                closeModal();
+            } else if (e.key === 'ArrowLeft') {
+                navigateModal(-1);
+            } else if (e.key === 'ArrowRight') {
+                navigateModal(1);
+            }
+        });
+
+        // scroll spy (unchanged)
+        (function() {
+            const main = document.getElementById("mainContent");
+            const sections = document.querySelectorAll("section[id]");
+            const navLinks = document.querySelectorAll("#sidebar-nav .nav-link");
+
+            function updateActive() {
+                let currentId = "";
+                const scrollPos = main.scrollTop + 100;
+                sections.forEach(sec => {
+                    const offsetTop = sec.offsetTop - main.offsetTop;
+                    const offsetBottom = offsetTop + sec.offsetHeight;
+                    if (scrollPos >= offsetTop - 50 && scrollPos < offsetBottom - 50) {
+                        currentId = sec.getAttribute("id");
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                    const href = link.getAttribute("href").substring(1);
+                    if (href === currentId) link.classList.add("active");
+                });
+            }
+            main.addEventListener("scroll", updateActive);
+            updateActive();
+
+            navLinks.forEach(link => {
+                link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const id = link.getAttribute("href").substring(1);
+                    const target = document.getElementById(id);
+                    if (target) {
+                        const top = target.offsetTop - main.offsetTop - 20;
+                        main.scrollTo({ top, behavior: "smooth" });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
